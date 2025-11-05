@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room: O Enigma Vargas - 3º Ano EM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Início -->
+        <div id="start-screen" class="screen active">
+            <div class="header">
+                <h1>🎭 O ENIGMA VARGAS</h1>
+                <p class="subtitle">Escape Room Histórico - 3º Ano Ensino Médio</p>
+            </div>
+            
+            <div class="mission-brief">
+                <div class="time-info">
+                    <i class="fas fa-clock"></i>
+                    <span>50 MINUTOS</span>
+                </div>
+                <div class="attempt-info">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>APENAS 1 TENTATIVA</span>
+                </div>
+            </div>
+
+            <div class="story-intro">
+                <h2>📜 MISSÃO: Fuga do Estado Novo</h2>
+                <p><strong>Ano: 1943</strong>. Você é um jornalista investigativo preso pelo DIP (Departamento de Imprensa e Propaganda). Para conseguir sua liberdade, precisa provar que compreende as complexidades do governo Vargas reunindo documentos secretos.</p>
+                <p><strong>Tempo limite:</strong> 50 minutos</p>
+            </div>
+
+            <div class="student-info">
+                <input type="text" id="student-name" placeholder="Digite seu nome completo" maxlength="50">
+                <input type="text" id="student-class" placeholder="Turma (ex: 3ºA)" maxlength="10">
+            </div>
+
+            <button id="start-btn" class="btn btn-primary" disabled>
+                <i class="fas fa-play"></i> INICIAR MISSÃO
+            </button>
+
+            <div class="warning">
+                <i class="fas fa-shield-alt"></i>
+                <span>Esta tentativa será registrada. Não feche esta página!</span>
+            </div>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="timer-container">
+                        <i class="fas fa-hourglass-half"></i>
+                        <span id="timer">50:00</span>
+                    </div>
+                    <div class="score-container">
+                        <i class="fas fa-star"></i>
+                        <span id="score">0 pontos</span>
+                    </div>
+                    <div class="phase-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="phase-text">Fase 1/5</span>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress" class="progress"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Revolução 1930</span>
+                        <span>Estado Novo</span>
+                        <span>Industrialização</span>
+                        <span>Política Externa</span>
+                        <span>Queda e Legado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <!-- Fase 1 -->
+                <div id="phase-1" class="phase active">
+                    <h2>🎯 FASE 1: A Revolução de 1930</h2>
+                    <div class="mission-card">
+                        <h3>🔍 Missão: Decifrar o Manifesto Revolucionário</h3>
+                        <p>Analise os documentos da Aliança Liberal e identifique as principais críticas à República do Café-com-Leite.</p>
+                    </div>
+
+                    <div class="question">
+                        <h4>Documento 1: Manifesto da Aliança Liberal (1929)</h4>
+                        <p class="document-text">"A situação política do país se tornou insustentável. A alternância no poder entre São Paulo e Minas Gerais ignora as necessidades das demais regiões. A crise do café demonstra a falência do modelo econômico vigente."</p>
+                        
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="a">
+                                <span>A Aliança Liberal defendia a manutenção da política dos governadores</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="b">
+                                <span>O movimento criticava o coronelismo e o federalismo oligárquico</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="c">
+                                <span>A Revolução de 1930 foi um movimento para fortalecer o setor cafeeiro</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h4>Qual foi o principal fator econômico que contribuiu para a crise da República Velha?</h4>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="a">
+                                <span>Superprodução cafeeira e crise da Bolsa de Nova York em 1929</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="b">
+                                <span>Industrialização acelerada do país</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="c">
+                                <span>Expansão da indústria automobilística</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-next" onclick="nextPhase(1)">
+                        <i class="fas fa-arrow-right"></i> Avançar para Fase 2
+                    </button>
+                </div>
+
+                <!-- Fase 2 -->
+                <div id="phase-2" class="phase">
+                    <h2>📜 FASE 2: O Estado Novo (1937-1945)</h2>
+                    <div class="mission-card">
+                        <h3>🕵️‍♂️ Missão: Encontrar as Contradições do Regime</h3>
+                        <p>Analise a propaganda getulista e identifique a diferença entre o discurso oficial e a realidade do autoritarismo.</p>
+                    </div>
+
+                    <div class="propaganda-analysis">
+                        <div class="propaganda-item">
+                            <h4>Charge: "O Pai dos Pobres"</h4>
+                            <p class="document-text">Imagem de Vargas como figura paternalista distribuindo benefícios trabalhistas enquanto mantém controle autoritário.</p>
+                            
+                            <div class="question">
+                                <h4>Qual a principal contradição na imagem de "Pai dos Pobres"?</h4>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="radio" name="q3" value="a">
+                                        <span>Unia autoritarismo político com concessões trabalhistas</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q3" value="b">
+                                        <span>Defendia democracia enquanto perseguia opositores</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q3" value="c">
+                                        <span>Promovia industrialização sem interferência estatal</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h4>O Ato Institucional nº 1 do Estado Novo estabeleceu:</h4>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="a">
+                                <span>Fechamento do Congresso e outorga de nova constituição</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="b">
+                                <span>Eleições diretas para presidente</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="c">
+                                <span>Autonomia dos estados federados</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-next" onclick="nextPhase(2)">
+                        <i class="fas fa-arrow-right"></i> Avançar para Fase 3
+                    </button>
+                </div>
+
+                <!-- Fases 3, 4 e 5 seriam similares -->
+                <!-- Incluindo mais conteúdo para 50 minutos -->
+
+            </div>
+        </div>
+
+        <!-- Tela de Resultados -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <h2>🎉 MISSÃO CONCLUÍDA!</h2>
+                
+                <div class="student-results">
+                    <div class="result-card">
+                        <h3 id="student-result-name"></h3>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span class="label">Pontuação Final</span>
+                                <span id="final-score" class="value">0</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Tempo Utilizado</span>
+                                <span id="time-used" class="value">00:00</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Acertos</span>
+                                <span id="correct-answers" class="value">0/0</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Posição no Ranking</span>
+                                <span id="ranking-position" class="value">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-breakdown">
+                    <h4>📊 Desempenho por Fase</h4>
+                    <div id="phase-performance" class="phase-bars">
+                        <!-- Gerado dinamicamente -->
+                    </div>
+                </div>
+
+                <div class="feedback">
+                    <h4>💡 Feedback do Desempenho</h4>
+                    <p id="performance-feedback"></p>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveResults()">
+                    <i class="fas fa-download"></i> Salvar Relatório
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

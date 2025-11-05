@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Professor - Escape Room Vargas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .ranking-table th,
+        .ranking-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .ranking-table th {
+            background: #34495e;
+            color: white;
+        }
+        
+        .ranking-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .config-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .config-item {
+            margin-bottom: 15px;
+        }
+        
+        .config-item label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .config-item input,
+        .config-item select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .medal {
+            display: inline-block;
+            width: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-container">
+            <div class="header">
+                <h1>📊 Dashboard do Professor</h1>
+                <p class="subtitle">Escape Room: O Enigma Vargas - Análise de Desempenho</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total de Alunos</h3>
+                    <div class="stat-number" id="total-students">0</div>
+                    <p>Participantes</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Média de Pontuação</h3>
+                    <div class="stat-number" id="average-score">0</div>
+                    <p>Pontos</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Taxa de Conclusão</h3>
+                    <div class="stat-number" id="completion-rate">0%</div>
+                    <p>Finalizaram o jogo</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Tempo Médio</h3>
+                    <div class="stat-number" id="average-time">00:00</div>
+                    <p>Para conclusão</p>
+                </div>
+            </div>
+
+            <div class="config-panel">
+                <h3>⚙️ Configurações do Jogo</h3>
+                <div class="config-item">
+                    <label for="game-time">Tempo Máximo (minutos):</label>
+                    <input type="number" id="game-time" value="50" min="30" max="120">
+                </div>
+                <div class="config-item">
+                    <label for="max-attempts">Tentativas Permitidas:</label>
+                    <select id="max-attempts">
+                        <option value="1">1 Tentativa</option>
+                        <option value="2">2 Tentativas</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="saveConfig()">
+                    <i class="fas fa-save"></i> Salvar Configurações
+                </button>
+            </div>
+
+            <h3>🏆 Ranking de Alunos</h3>
+            <table class="ranking-table">
+                <thead>
+                    <tr>
+                        <th>Posição</th>
+                        <th>Nome</th>
+                        <th>Turma</th>
+                        <th>Pontuação</th>
+                        <th>Tempo</th>
+                        <th>Acertos</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody id="ranking-body">
+                    <!-- Preenchido dinamicamente -->
+                </tbody>
+            </table>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="exportData()">
+                    <i class="fas fa-download"></i> Exportar Dados
+                </button>
+                <button class="btn" onclick="clearData()" style="background: #e74c3c; color: white;">
+                    <i class="fas fa-trash"></i> Limpar Dados
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Carregar dados do dashboard
+        function loadDashboard() {
+            const results = JSON.parse(localStorage.getItem('vargasEscapeResults') || '[]');
+            
+            // Atualizar estatísticas
+            updateStats(results);
+            
+            // Atualizar ranking
+            updateRanking(results);
+            
+            // Carregar configurações
+            loadConfig();
+        }
+
+        function updateStats(results) {
+            if (results.length === 0) return;
+            
+            const totalStudents = results.length;
+            const averageScore = Math.round(results.reduce((sum, r) => sum + r.score, 0) / totalStudents);
+            const completionRate = Math.round((results.filter(r => r.completedPhases === 5).length / totalStudents) * 100);
+            const averageTime = Math.round(results.reduce((sum, r) => sum + r.timeUsed, 0) / totalStudents);
+            
+            document.getElementById('total-students').textContent = totalStudents;
+            document.getElementById('average-score').textContent = averageScore;
+            document.getElementById('completion-rate').textContent = completionRate + '%';
+            document.getElementById('average-time').textContent = formatTime(averageTime);
+        }
+
+        function updateRanking(results) {
+            const tbody = document.getElementById('ranking-body');
+            tbody.innerHTML = '';
+            
+            // Ordenar por pontuação (critério principal) e tempo (critério secundário)
+            const sortedResults = results.sort((a, b) => {
+                if (b.score !== a.score) return b.score - a.score;
+                return a.timeUsed - b.timeUsed;
+            });
+            
+            sortedResults.forEach((result, index) => {
+                const row = document.createElement('tr');
+                
+                // Medalhas para os 3 primeiros
+                let position = (index + 1).toString();
+                if (index === 0) position = '🥇 ' + position;
+                else if (index === 1) position = '🥈 ' + position;
+                else if (index === 2) position = '🥉 ' + position;
+                
+                row.innerHTML = `
+                    <td><strong>${position}</strong></td>
+                    <td>${result.name}</td>
+                    <td>${result.class}</td>
+                    <td><strong>${result.score}</strong></td>
+                    <td>${formatTime(result.timeUsed)}</td>
+                    <td>${result.correctAnswers}/20</td>
+                    <td>${new Date(result.endTime).toLocaleDateString('pt-BR')}</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function loadConfig() {
+            const config = JSON.parse(localStorage.getItem('vargasEscapeConfig') || '{}');
+            document.getElementById('game-time').value = config.gameTime || 50;
+            document.getElementById('max-attempts').value = config.maxAttempts || 1;
+        }
+
+        function saveConfig() {
+            const config = {
+                gameTime: parseInt(document.getElementById('game-time').value),
+                maxAttempts: parseInt(document.getElementById('max-attempts').value),
+                lastUpdate: new Date().toISOString()
+            };
+            
+            localStorage.setItem('vargasEscapeConfig', JSON.stringify(config));
+            alert('Configurações salvas com sucesso!');
+        }
+
+        function exportData() {
+            const results = JSON.parse(localStorage.getItem('vargasEscapeResults') || '[]');
+            const config = JSON.parse(localStorage.getItem('vargasEscapeConfig') || '{}');
+            
+            const data = {
+                exportDate: new Date().toISOString(),
+                config: config,
+                results: results
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `dados-escape-room-vargas-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearData() {
+            if (confirm('Tem certeza que deseja limpar todos os dados? Esta ação não pode ser desfeita.')) {
+                localStorage.removeItem('vargasEscapeResults');
+                localStorage.removeItem('vargasEscapeConfig');
+                alert('Dados limpos com sucesso!');
+                loadDashboard();
+            }
+        }
+
+        // Carregar dashboard quando a página abrir
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+</html>
